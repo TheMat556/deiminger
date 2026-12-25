@@ -1,6 +1,17 @@
 {
-  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "formatter": {
-    "enabled": true
-  }
+	"files": {
+		"includes": ["**", "!**/*.svg"]
+},
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"formatter": { "indentStyle": "tab" },
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": { "enabled": true }
+	},
+	"css": { "parser": { "tailwindDirectives": true } },
+	"linter": {
+		"rules": { "preset": "recommended" },
+		"domains": { "astro": "recommended" }
+	}
 }
