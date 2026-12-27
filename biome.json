@@ -1,6 +1,6 @@
 {
 	"files": {
-		"includes": ["**", "!**/*.svg"]
+		"includes": ["**", "!**/*.svg", "!src/components/starwind"]
 	},
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },

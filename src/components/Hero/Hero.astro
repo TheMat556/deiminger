@@ -1,0 +1,123 @@
+---
+import IconArrowDown from "@tabler/icons/outline/arrow-down.svg";
+import IconArrowRight from "@tabler/icons/outline/arrow-right.svg";
+import RegionalBadge from "@/components/RegionalBadge/RegionalBadge.astro";
+
+const stats = [
+	{ term: "Alkohol", detail: "5,2 % Vol." },
+	{ term: "Stil", detail: "Naturtrüb" },
+	{ term: "Gebinde", detail: "0,33 L" },
+];
+---
+
+<section
+	class="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-black px-4 text-white"
+>
+	<div
+		class="absolute inset-0 -z-30 bg-[url('/images/hero-hops.webp')] bg-cover bg-center grayscale"
+		aria-hidden="true"
+	></div>
+	<div class="absolute inset-0 -z-20 bg-black/60" aria-hidden="true"></div>
+	<div
+		class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,rgba(0,0,0,0.05)_40%,rgba(0,0,0,0.7)_100%)]"
+		aria-hidden="true"
+	></div>
+	<div
+		class="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-black/65 to-transparent"
+		aria-hidden="true"
+	></div>
+
+	<h1 class="sr-only">Deiminger Craft Beer</h1>
+
+	<div
+		class="pointer-events-none absolute top-[5.25rem] right-3 z-0 w-16 select-none sm:top-24 sm:right-8 sm:w-28 lg:top-28 lg:right-10 lg:w-36 xl:right-16 xl:w-40"
+	>
+		<RegionalBadge class="rotate-[30deg]" />
+	</div>
+
+	<div class="relative flex items-center justify-center">
+		<div
+			class="absolute aspect-square w-[min(84vw,36rem)] rounded-full border border-white/10 bg-white/[0.025]"
+			aria-hidden="true"
+		></div>
+		<div
+			class="absolute aspect-square w-[min(70vw,30rem)] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0)_70%)] blur-2xl"
+			aria-hidden="true"
+		></div>
+
+		<img
+			src="/images/hero-bottle.webp"
+			alt="A cold bottle of Deiminger craft beer"
+			width="1022"
+			height="1593"
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+			class="relative z-10 max-h-[min(66svh,48rem)] w-auto max-w-[92vw] object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.65)]"
+		>
+	</div>
+
+	<h2
+		class="pointer-events-none absolute right-4 bottom-[6.5rem] z-0 text-right font-sans text-[clamp(1.5rem,8vw,2rem)] leading-[0.86] font-extrabold tracking-[-0.04em] text-white uppercase sm:right-12 sm:text-[2.625rem] md:right-7 md:text-[3.5rem] lg:right-2 lg:text-[7vw] xl:right-10"
+	>
+		<span
+			class="mb-1 block whitespace-nowrap [-webkit-text-stroke:0.045em_currentColor] [paint-order:stroke_fill]"
+			>Lorem Ipsum.</span
+		>
+		<span
+			class="block whitespace-nowrap text-[#858585] [-webkit-text-stroke:0.045em_currentColor] [paint-order:stroke_fill]"
+			>Sanum.</span
+		>
+	</h2>
+
+	<div
+		class="pointer-events-none absolute top-1/2 left-4 z-20 hidden w-[22rem] -translate-y-1/2 text-left lg:left-8 lg:block xl:left-12 xl:w-[29rem]"
+	>
+		<p
+			class="text-[10px] font-semibold tracking-[0.2em] text-white/75 uppercase xl:text-xs"
+		>
+			Braukunst seit 2017 · Oberösterreich
+		</p>
+		<p
+			class="mt-5 text-[1.0625rem] leading-[1.55] text-white/65 lg:text-lg xl:text-[1.3rem]"
+		>
+			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+			tempor incididunt ut labore et dolore magna aliqua. Nam.
+		</p>
+		<a
+			href="/about"
+			class="group pointer-events-auto mt-7 inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/[0.04] px-6 py-3 text-[11px] font-bold tracking-[0.18em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none xl:px-7 xl:py-3.5 xl:text-xs"
+		>
+			Mehr erfahren
+			<IconArrowRight
+				aria-hidden="true"
+				class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+			/>
+		</a>
+
+		<dl
+			class="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-5 xl:gap-5"
+		>
+			{stats.map(({ term, detail }) => (
+				<div>
+					<dt class="text-[9px] font-semibold tracking-[0.2em] text-white/40 uppercase xl:text-[10px]">
+						{term}
+					</dt>
+					<dd class="mt-2 text-[11px] font-semibold tracking-[0.14em] text-white/80 uppercase xl:text-[13px]">
+						{detail}
+					</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+
+	<a
+		href="/about"
+		class="group absolute bottom-7 left-1/2 z-20 inline-flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-sm px-4 py-2 text-[13px] font-semibold tracking-[0.18em] text-white/80 uppercase transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:outline-none"
+	>
+		Explore more
+		<IconArrowDown
+			class="size-5 transition-transform duration-300 group-hover:translate-y-1"
+		/>
+	</a>
+</section>
