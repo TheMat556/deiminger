@@ -1,0 +1,159 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["regional-badge", className]}>
+	<svg
+		class="regional-badge__svg"
+		viewBox="0 0 550 574"
+		role="img"
+		aria-label="Naturtrüb &amp; regional – aus Oberösterreich"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<path id="rb-arc-top" d="M 40 287 A 236 236 0 0 1 512 287"></path>
+			<path id="rb-arc-bottom" d="M 9 287 A 267 267 0 0 0 543 287"></path>
+
+			<!-- a tiny ink wobble: stamped rather than geometrically perfect -->
+			<filter id="rb-ink-wobble" x="-5%" y="-5%" width="110%" height="110%">
+				<feTurbulence
+					type="fractalNoise"
+					baseFrequency="0.72"
+					numOctaves="2"
+					seed="11"
+					result="noise"
+				></feTurbulence>
+				<feDisplacementMap
+					in="SourceGraphic"
+					in2="noise"
+					scale="1.6"
+					xChannelSelector="R"
+					yChannelSelector="G"
+				></feDisplacementMap>
+			</filter>
+		</defs>
+
+		<g filter="url(#rb-ink-wobble)">
+			<g transform="rotate(3.2 276 287)">
+				<text
+					class="regional-badge__arc regional-badge__arc--top"
+					textLength="682"
+					lengthAdjust="spacing"
+				>
+					<textPath href="#rb-arc-top" startOffset="50%">
+						NATURTRÜB &amp; REGIONAL
+					</textPath>
+				</text>
+
+				<text
+					class="regional-badge__arc regional-badge__arc--bottom"
+					textLength="696"
+					lengthAdjust="spacing"
+				>
+					<textPath href="#rb-arc-bottom" startOffset="50%">
+						AUS OBERÖSTERREICH
+					</textPath>
+				</text>
+			</g>
+
+			<circle class="regional-badge__dot" cx="46" cy="288" r="6.2"></circle>
+			<circle class="regional-badge__dot" cx="508" cy="310" r="6.2"></circle>
+
+			<image
+				class="regional-badge__hop"
+				href="/hop.svg"
+				x="182.85"
+				y="165.23"
+				width="199.29"
+				height="221.76"
+			/>
+		</g>
+	</svg>
+</div>
+
+<style>
+.regional-badge {
+	position: relative;
+	display: block;
+	aspect-ratio: 550 / 574;
+	isolation: isolate;
+	filter: drop-shadow(0 6px 28px rgb(0 0 0 / 0.55));
+	--regional-badge-ink: #efede2;
+}
+
+/* soft, out-of-focus dark mottling behind the mark */
+.regional-badge::before {
+	content: "";
+	position: absolute;
+	inset: 3%;
+	z-index: -1;
+	border-radius: 50%;
+	background:
+		radial-gradient(
+			ellipse 23% 18% at 19% 24%,
+			rgb(62 72 40 / 0.19),
+			transparent 70%
+		),
+		radial-gradient(
+			ellipse 18% 25% at 82% 65%,
+			rgb(49 65 38 / 0.15),
+			transparent 72%
+		),
+		radial-gradient(
+			ellipse 28% 13% at 66% 12%,
+			rgb(46 43 32 / 0.18),
+			transparent 70%
+		),
+		radial-gradient(
+			ellipse 40% 46% at 50% 50%,
+			rgb(24 25 17 / 0.8),
+			transparent 75%
+		);
+	filter: blur(18px) saturate(0.8);
+}
+
+/* paper / print grain */
+.regional-badge::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	border-radius: 3%;
+	opacity: 0.24;
+	mix-blend-mode: screen;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.regional-badge__svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	color: var(--regional-badge-ink);
+}
+
+.regional-badge__arc {
+	fill: currentColor;
+	font-family: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	font-size: 42px;
+	font-weight: 500;
+	text-anchor: middle;
+}
+
+.regional-badge__arc--top {
+	font-size: 43.5px;
+}
+
+.regional-badge__arc--bottom {
+	font-size: 41px;
+}
+
+.regional-badge__dot {
+	fill: currentColor;
+}
+</style>
